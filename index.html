@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>리얼로펌 디지털 통합 구조 · 이앤미디어 작업 지시서</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@600;700&display=swap');
+
+:root {
+  --forest: #0a1a0e;
+  --sage:   #2d6644;
+  --green:  #03C75A;
+  --mint:   #4dda80;
+  --ivory:  #faf7f0;
+  --cream:  #f3ede0;
+  --parch:  #e8dfc8;
+  --gold:   #c8923a;
+  --ink:    #0d160f;
+  --char:   #1e2a1e;
+  --mid:    #4a5e4a;
+  --soft:   #8a9e8a;
+  --border: #d4e0cc;
+  --red:    #c0392b;
+  --blue:   #1B4FBB;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* ── PRINT / PAGE ── */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; font-size: 13px; }
+  .page-break { page-break-before: always; }
+}
+
+/* ── HEADER ── */
+.doc-header {
+  background: var(--forest);
+  padding: 36px 56px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.doc-header-left .tag {
+  display: inline-block;
+  background: var(--green);
+  color: #000;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 3px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.doc-header-left h1 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 26px;
+  color: #fff;
+  line-height: 1.35;
+}
+
+.doc-header-left .sub {
+  font-size: 13px;
+  color: rgba(255,255,255,.55);
+  margin-top: 6px;
+}
+
+.doc-header-right {
+  text-align: right;
+  font-size: 12px;
+  color: rgba(255,255,255,.45);
+  line-height: 1.8;
+}
+
+/* ── NAV TABS ── */
+.nav-tabs {
+  background: #fff;
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  padding: 0 56px;
+  gap: 0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav-tab {
+  padding: 14px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--soft);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  white-space: nowrap;
+  text-decoration: none;
+  display: block;
+  transition: all .15s;
+}
+
+.nav-tab:hover { color: var(--sage); }
+.nav-tab.active { color: var(--sage); border-bottom-color: var(--green); font-weight: 700; }
+
+/* ── CONTENT ── */
+.content {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 56px 80px;
+}
+
+/* ── SECTION ── */
+.section {
+  margin-bottom: 56px;
+  scroll-margin-top: 70px;
+}
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.badge-num {
+  background: var(--forest);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 4px;
+  letter-spacing: .05em;
+}
+
+.badge-label {
+  font-size: 11px;
+  color: var(--soft);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.section-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.section-desc {
+  font-size: 13.5px;
+  color: var(--mid);
+  margin-bottom: 24px;
+  line-height: 1.85;
+}
+
+/* ── CALLOUT ── */
+.callout {
+  background: var(--forest);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 28px;
+}
+
+.callout-title {
+  font-size: 11px;
+  color: var(--green);
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.callout-body {
+  font-size: 14px;
+  color: rgba(255,255,255,.85);
+  line-height: 1.9;
+}
+
+.callout-body strong { color: var(--mint); }
+
+/* ── STRUCTURE DIAGRAM ── */
+.struct-wrap {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+}
+
+.struct-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sage);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.struct-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.struct-row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.struct-node {
+  flex: 1;
+  background: var(--cream);
+  border: 1.5px solid var(--parch);
+  border-radius: 10px;
+  padding: 14px 16px;
+  position: relative;
+}
+
+.struct-node.primary {
+  background: var(--forest);
+  border-color: var(--sage);
+}
+
+.struct-node.active {
+  background: rgba(3,199,90,.08);
+  border-color: rgba(3,199,90,.35);
+}
+
+.struct-node.warn {
+  background: rgba(192,57,43,.06);
+  border-color: rgba(192,57,43,.25);
+}
+
+.node-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin-bottom: 4px;
+}
+
+.struct-node.primary .node-label { color: rgba(255,255,255,.45); }
+.struct-node.active .node-label { color: var(--sage); }
+.struct-node.warn .node-label { color: var(--red); }
+
+.node-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.struct-node.primary .node-name { color: #fff; }
+.struct-node.active .node-name { color: var(--sage); }
+
+.node-desc {
+  font-size: 12px;
+  color: var(--mid);
+  line-height: 1.6;
+}
+
+.struct-node.primary .node-desc { color: rgba(255,255,255,.6); }
+
+.struct-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--parch);
+  font-size: 18px;
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+
+.struct-arrow.down {
+  justify-content: center;
+  color: var(--parch);
+  font-size: 16px;
+  text-align: center;
+  padding: 2px 0;
+}
+
+/* ── WORK TABLE ── */
+.work-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.work-table thead tr { background: var(--forest); }
+
+.work-table th {
+  color: rgba(255,255,255,.7);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 11px 16px;
+  text-align: left;
+  font-weight: 500;
+}
+
+.work-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  color: var(--char);
+  line-height: 1.65;
+}
+
+.work-table tr:last-child td { border-bottom: none; }
+.work-table tbody tr:hover td { background: var(--ivory); }
+
+.work-table .num { font-weight: 700; color: var(--sage); white-space: nowrap; }
+.work-table .must { color: var(--red); font-weight: 700; font-size: 11px; }
+.work-table .opt { color: var(--soft); font-size: 11px; }
+.work-table .strong { font-weight: 700; color: var(--ink); }
+
+/* priority badges */
+.pri { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; }
+.pri-1 { background: rgba(192,57,43,.12); color: var(--red); }
+.pri-2 { background: rgba(200,146,58,.15); color: var(--gold); }
+.pri-3 { background: rgba(45,102,68,.1); color: var(--sage); }
+
+/* ── SCHEDULE ── */
+.sched-grid {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 0;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.sched-week {
+  background: var(--cream);
+  border-right: 1px solid var(--border);
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sched-week:not(:last-of-type) { border-bottom: 1px solid var(--border); }
+
+.week-label {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--soft);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.week-date {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sched-tasks {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sched-tasks:last-child { border-bottom: none; }
+
+.task-phase {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--sage);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.task-list {
+  list-style: none;
+  font-size: 13px;
+  color: var(--char);
+}
+
+.task-list li {
+  padding: 3px 0 3px 16px;
+  position: relative;
+}
+
+.task-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--sage);
+  font-size: 11px;
+}
+
+/* ── KEY POINT BOX ── */
+.key-box {
+  background: rgba(3,199,90,.07);
+  border: 1.5px solid rgba(3,199,90,.3);
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 16px;
+}
+
+.key-box-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sage);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.key-box-body {
+  font-size: 13.5px;
+  color: var(--char);
+  line-height: 1.9;
+}
+
+/* ── CHECK LIST ── */
+.check-list {
+  list-style: none;
+  margin: 12px 0;
+}
+
+.check-list li {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--parch);
+  font-size: 13.5px;
+  color: var(--char);
+}
+
+.check-list li:last-child { border-bottom: none; }
+
+.ck {
+  width: 18px; height: 18px;
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  background: var(--cream);
+}
+
+/* ── FOOTER ── */
+.doc-footer {
+  background: var(--forest);
+  padding: 24px 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.df-left { font-size: 12px; color: rgba(255,255,255,.5); }
+.df-right { font-size: 11px; color: rgba(255,255,255,.3); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .doc-header, .content { padding-left: 20px; padding-right: 20px; }
+  .nav-tabs { padding: 0 20px; overflow-x: auto; }
+  .struct-row { flex-direction: column; }
+  .sched-grid { grid-template-columns: 90px 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="doc-header">
+  <div class="doc-header-left">
+    <div class="tag">Work Order · 작업 지시서</div>
+    <h1>리얼로펌 디지털 통합 구조<br>게시판 리뉴얼 + 사이트 연결 플레이북</h1>
+    <div class="sub">대상: 이앤미디어 개발·디자인팀 · 수신: 리얼로펌 내부 확인용</div>
+  </div>
+  <div class="doc-header-right">
+    작성일: 2026. 04. 25<br>
+    버전: v1.0 (미팅용 요약본)<br>
+    문서 등급: 내부 공유
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-tabs no-print">
+  <a href="#situation" class="nav-tab active">① 현재 상황</a>
+  <a href="#structure" class="nav-tab">② 목표 구조</a>
+  <a href="#worklist" class="nav-tab">③ 작업 목록</a>
+  <a href="#schedule" class="nav-tab">④ 일정표</a>
+  <a href="#checklist" class="nav-tab">⑤ 확인 사항</a>
+</div>
+
+<div class="content">
+
+  <!-- ① 현재 상황 -->
+  <div class="section" id="situation">
+    <div class="section-badge">
+      <span class="badge-num">01</span>
+      <span class="badge-label">현재 상황 진단</span>
+    </div>
+    <h2 class="section-title">지금 리얼로펌 디지털 자산은 흩어져 있다</h2>
+    <p class="section-desc">
+      좋은 콘텐츠, 성공 사례, 랜딩페이지가 이미 있지만 — 서로 연결되어 있지 않다.<br>
+      사용자는 어디서 들어오든 상담 신청까지 자연스럽게 이동하지 못하고 있다.
+    </p>
+
+    <div class="callout">
+      <div class="callout-title">핵심 문제 한 줄 요약</div>
+      <div class="callout-body">
+        <strong>랜딩페이지, 홈페이지, 블로그, 성공사례, 대구 시안</strong> — 각각 따로 존재한다.<br>
+        디자인 톤도 다르고, 링크도 안 걸려 있고, 관리 주체도 불명확하다.<br>
+        이번 작업은 이것을 <strong>하나의 흐름으로 묶는 것</strong>이 목표다.
+      </div>
+    </div>
+
+    <div class="struct-wrap">
+      <div class="struct-title">현재 자산 현황</div>
+      <div class="struct-flow">
+        <div class="struct-row">
+          <div class="struct-node active">
+            <div class="node-label">현재 운영 중 ✓</div>
+            <div class="node-name">메인 랜딩페이지</div>
+            <div class="node-desc">회생·파산 전환 특화<br>CTA, 변호사 소개, 수치</div>
+          </div>
+          <div class="struct-arrow">↔</div>
+          <div class="struct-node warn">
+            <div class="node-label">연결 미흡 ⚠</div>
+            <div class="node-name">기존 홈페이지</div>
+            <div class="node-desc">수백 개 블로그·성공후기<br>정보는 있으나 탐색 어려움</div>
+          </div>
+          <div class="struct-arrow">↔</div>
+          <div class="struct-node">
+            <div class="node-label">제작 진행 중</div>
+            <div class="node-name">대구 랜딩페이지</div>
+            <div class="node-desc">대구 특화 3개 시안<br>아직 LIVE 미연결</div>
+          </div>
+        </div>
+        <div class="struct-row">
+          <div class="struct-node warn">
+            <div class="node-label">미연결 상태 ⚠</div>
+            <div class="node-name">성공사례 게시판</div>
+            <div class="node-desc">사례는 있으나 탐색·필터 없음<br>랜딩과 연결 없음</div>
+          </div>
+          <div class="struct-arrow">↔</div>
+          <div class="struct-node warn">
+            <div class="node-label">미연결 상태 ⚠</div>
+            <div class="node-name">회생파산정보 게시판</div>
+            <div class="node-desc">가이드 콘텐츠는 풍부<br>구조화·CTA 없음</div>
+          </div>
+          <div class="struct-arrow">↔</div>
+          <div class="struct-node">
+            <div class="node-label">미정</div>
+            <div class="node-name">송무 랜딩페이지</div>
+            <div class="node-desc">향후 추가 예정<br>현재 구조 설계 필요</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ② 목표 구조 -->
+  <div class="section" id="structure">
+    <div class="section-badge">
+      <span class="badge-num">02</span>
+      <span class="badge-label">목표 구조</span>
+    </div>
+    <h2 class="section-title">모든 페이지가 하나의 흐름으로 연결된다</h2>
+    <p class="section-desc">
+      어디서 들어오든 — 블로그, 성공사례, 랜딩페이지 — 결국 <strong>상담 신청 하나로 모인다.</strong><br>
+      디자인 톤, 버튼 스타일, CTA 문구가 전체에서 통일되어야 한다.
+    </p>
+
+    <div class="struct-wrap">
+      <div class="struct-title">목표 연결 구조 (사용자 동선 기준)</div>
+      <div class="struct-flow">
+
+        <div class="struct-row">
+          <div class="struct-node primary" style="text-align:center;">
+            <div class="node-label">유입 진입점 (다양)</div>
+            <div class="node-name" style="color:#fff;">검색 / 광고 / SNS / 지인 추천</div>
+          </div>
+        </div>
+
+        <div class="struct-row" style="justify-content:center;">
+          <div class="struct-arrow down">↓</div>
+        </div>
+
+        <div class="struct-row">
+          <div class="struct-node active">
+            <div class="node-label">랜딩페이지 군</div>
+            <div class="node-name">메인 · 대구 · 송무</div>
+            <div class="node-desc">전환 특화. 빠른 CTA.<br>→ 성공사례 더보기 링크</div>
+          </div>
+          <div class="struct-arrow">←→</div>
+          <div class="struct-node active">
+            <div class="node-label">홈페이지 (정보 허브)</div>
+            <div class="node-name">성공사례 · 가이드</div>
+            <div class="node-desc">탐색·신뢰 형성.<br>→ 상담 CTA 자동 삽입</div>
+          </div>
+        </div>
+
+        <div class="struct-row" style="justify-content:center;">
+          <div class="struct-arrow down">↓</div>
+        </div>
+
+        <div class="struct-row">
+          <div class="struct-node primary" style="text-align:center;">
+            <div class="node-label">최종 전환 목표</div>
+            <div class="node-name" style="color:var(--mint);">☎ 1668-2528 · 무료 상담 신청</div>
+            <div class="node-desc" style="color:rgba(255,255,255,.6);">어느 페이지에서든 3클릭 이내 도달 가능해야 한다</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="key-box">
+      <div class="key-box-title">디자인 통일 원칙 — 이앤미디어에 반드시 전달</div>
+      <div class="key-box-body">
+        ① <strong>컬러:</strong> 그린(#03C75A) · 딥포레스트(#0a1a0e) · 아이보리(#faf7f0) — 3색 체계 전체 통일<br>
+        ② <strong>CTA 버튼:</strong> "무료 상담 신청 →" 문구·색상·크기 모든 페이지 동일하게<br>
+        ③ <strong>전화번호:</strong> 1668-2528 으로 전체 통일 (053- 형식 혼용 금지)<br>
+        ④ <strong>플로팅 버튼:</strong> 모든 페이지 우하단 고정. 전화 · 카카오 · 상담신청 3개<br>
+        ⑤ <strong>모든 글 하단:</strong> 상담 CTA 배너 자동 삽입 (운영팀이 매번 넣지 않아도 되게)
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ 작업 목록 -->
+  <div class="section" id="worklist">
+    <div class="section-badge">
+      <span class="badge-num">03</span>
+      <span class="badge-label">작업 목록 · 우선순위</span>
+    </div>
+    <h2 class="section-title">이앤미디어에게 요청하는 작업 목록</h2>
+    <p class="section-desc">
+      필수(즉시) → 2순위(이번 달) → 3순위(다음 단계) 순으로 정리했다.
+    </p>
+
+    <table class="work-table">
+      <thead>
+        <tr>
+          <th>우선순위</th>
+          <th>작업 항목</th>
+          <th>구체적인 요청 내용</th>
+          <th>비고</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="pri pri-1">즉시 필수</span></td>
+          <td class="strong">성공사례 리스트 페이지 리뉴얼</td>
+          <td>카테고리 탭(개인회생/파산/법인회생/파산) + 카드형 UI + 탕감률 뱃지 + 필터(채무유형·직업) + 하단 통계 영역</td>
+          <td>시안 참고 · 기존 데이터 그대로 연결</td>
+        </tr>
+        <tr>
+          <td><span class="pri pri-1">즉시 필수</span></td>
+          <td class="strong">성공사례 상세 페이지 리뉴얼</td>
+          <td>요약 카드(채무액·탕감률·변제금) + Before/After 그래프 + 진행 타임라인 + 변호사 코멘트 + 의뢰인 후기 + 하단 CTA 자동 삽입</td>
+          <td>이번 작업의 핵심</td>
+        </tr>
+        <tr>
+          <td><span class="pri pri-1">즉시 필수</span></td>
+          <td class="strong">회생파산정보 메인 → 가이드 허브로 전환</td>
+          <td>통합 검색창 + 카테고리 카드(개인회생/파산/법인) + 인기 가이드 섹션 + FAQ + 하단 상담 CTA</td>
+          <td>기존 게시글 구조 유지</td>
+        </tr>
+        <tr>
+          <td><span class="pri pri-1">즉시 필수</span></td>
+          <td class="strong">회생파산정보 상세글 구조 개선</td>
+          <td>Sticky 목차(TOC) + 넘버링 섹션(01·02·03) + 콜아웃 박스(Tip/주의/참고) + 사이드 상담 CTA + 글 하단 CTA 자동 삽입</td>
+          <td>기존 글에도 소급 적용</td>
+        </tr>
+        <tr>
+          <td><span class="pri pri-1">즉시 필수</span></td>
+          <td class="strong">랜딩페이지 ↔ 홈페이지 연결 링크</td>
+          <td>메인 랜딩 "성공사례 더보기" → 홈페이지 성공사례 리스트로 연결. 홈페이지 모든 페이지 "무료 상담 신청" → 랜딩페이지 폼 또는 직접 연결</td>
+          <td>현재 연결 없음. 즉시 수정</td>
+        </tr>
+        <tr>
+          <td><span class="pri pri-2">2순위</span></td>
+          <td class="strong">대구 랜딩페이지 LIVE 연결</td>
+          <td>3개 시안 중 최종안 확정 후 대구 URL 발행. 메인 랜딩 하단에 지역별 랜딩 링크 추가</td>
+          <td>시안은 이미 제공됨</td>
+        </tr>
+        <tr>
+          <td><span class="pri pri-2">2순위</span></td>
+          <td class="strong">플로팅 CTA 전체 통일</td>
+          <td>모든 페이지 우하단 고정. ☎ 전화 / 💬 카카오 / 상담신청 3버튼. 한글 가독성 개선. 1668-2528 통일</td>
+          <td>현재 페이지마다 다름</td>
+        </tr>
+        <tr>
+          <td><span class="pri pri-2">2순위</span></td>
+          <td class="strong">디자인 시스템 가이드 문서 제공</td>
+          <td>컬러값, H1~H3 규칙, 버튼 스타일, 카드 모서리, CTA 패턴을 1페이지 문서로 정리. 이후 AI 작성·업데이트 시 기준 문서로 활용</td>
+          <td>리얼로펌 내부 보관용</td>
+        </tr>
+        <tr>
+          <td><span class="pri pri-3">3순위</span></td>
+          <td class="strong">송무 랜딩페이지 신규 제작</td>
+          <td>구조 기획 후 별도 협의</td>
+          <td>다음 단계</td>
+        </tr>
+        <tr>
+          <td><span class="pri pri-3">3순위</span></td>
+          <td class="strong">숫자 애니메이션 + 상담 가능 표시</td>
+          <td>탕감률 수치 카운트업 효과. 현재 시간 기준 상담 가능 여부 초록불 표시</td>
+          <td>있으면 좋은 것</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ④ 일정표 -->
+  <div class="section" id="schedule">
+    <div class="section-badge">
+      <span class="badge-num">04</span>
+      <span class="badge-label">추진 일정</span>
+    </div>
+    <h2 class="section-title">4주 추진 일정표</h2>
+    <p class="section-desc">
+      5월 말까지 핵심 4개 페이지 LIVE, 6월 중 전체 통합 완료를 목표로 한다.
+    </p>
+
+    <div class="sched-grid">
+      <div class="sched-week">
+        <div class="week-label">1주차</div>
+        <div class="week-date">04/28~<br>05/02</div>
+      </div>
+      <div class="sched-tasks">
+        <div class="task-phase">확정 및 착수</div>
+        <ul class="task-list">
+          <li>이앤미디어 작업 범위 최종 확정 · 계약</li>
+          <li>성공사례 상세 페이지 디자인 시안 제출 (2개안)</li>
+          <li>회생파산정보 메인 구조 초안 제출</li>
+          <li>디자인 시스템 컬러·폰트 기준 확정</li>
+        </ul>
+      </div>
+
+      <div class="sched-week">
+        <div class="week-label">2주차</div>
+        <div class="week-date">05/05~<br>05/09</div>
+      </div>
+      <div class="sched-tasks">
+        <div class="task-phase">핵심 페이지 개발</div>
+        <ul class="task-list">
+          <li>성공사례 리스트 + 상세 페이지 개발 완료</li>
+          <li>회생파산정보 메인 개발 완료</li>
+          <li>랜딩페이지 ↔ 홈페이지 링크 연결 완료</li>
+          <li>내부 검수 · 수정 요청</li>
+        </ul>
+      </div>
+
+      <div class="sched-week">
+        <div class="week-label">3주차</div>
+        <div class="week-date">05/12~<br>05/16</div>
+      </div>
+      <div class="sched-tasks">
+        <div class="task-phase">상세 개선 + 추가 작업</div>
+        <ul class="task-list">
+          <li>회생파산정보 상세글 템플릿 적용 완료</li>
+          <li>플로팅 CTA 전체 통일 완료</li>
+          <li>대구 랜딩페이지 최종안 확정 · LIVE</li>
+          <li>글 하단 CTA 자동 삽입 설정</li>
+        </ul>
+      </div>
+
+      <div class="sched-week">
+        <div class="week-label">4주차</div>
+        <div class="week-date">05/19~<br>05/23</div>
+      </div>
+      <div class="sched-tasks">
+        <div class="task-phase">최종 검수 + 인수</div>
+        <ul class="task-list">
+          <li>전체 페이지 QA (모바일 포함)</li>
+          <li>디자인 시스템 가이드 문서 수령</li>
+          <li>운영팀 사용법 교육 (30분)</li>
+          <li>LIVE 확인 · 완료 보고</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="key-box">
+      <div class="key-box-title">일정 관리 원칙</div>
+      <div class="key-box-body">
+        · 시안 피드백은 제출 후 <strong>2영업일 이내</strong> 리얼로펌에서 회신<br>
+        · 수정 요청은 1차 2회, 2차 1회까지 — 이후 추가 수정은 별도 협의<br>
+        · 중간 산출물은 <strong>스테이징 URL</strong>로 확인 (실서버 직접 작업 금지)
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑤ 확인 사항 -->
+  <div class="section" id="checklist">
+    <div class="section-badge">
+      <span class="badge-num">05</span>
+      <span class="badge-label">미팅 확인 사항</span>
+    </div>
+    <h2 class="section-title">오늘 미팅에서 결정해야 할 것들</h2>
+    <p class="section-desc">
+      이앤미디어에 넘기기 전, 내부에서 먼저 결정해야 하는 사항들이다.
+    </p>
+
+    <ul class="check-list">
+      <li><div class="ck"></div>성공사례 상세 — 의뢰인 프로필을 <strong>일러스트로 갈 것인가, 실사진으로 갈 것인가?</strong></li>
+      <li><div class="ck"></div>대구 랜딩 3개 시안 중 <strong>최종 1개 선택</strong> (또는 A/B 테스트 여부 결정)</li>
+      <li><div class="ck"></div>홈페이지 성공사례 필터 항목 — <strong>직업·연령·지역 필터 포함 여부</strong> 결정</li>
+      <li><div class="ck"></div>블로그 기존 글 <strong>소급 적용 범위</strong> — 전체 vs 최근 50개 우선</li>
+      <li><div class="ck"></div>변호사 코멘트 작성 <strong>운영 주체</strong> — 담당 변호사 직접? 내부 운영팀 초안 후 검토?</li>
+      <li><div class="ck"></div>이앤미디어 작업 <strong>예산·계약 방식</strong> 확정 (건별 vs 월정액)</li>
+      <li><div class="ck"></div>송무 랜딩페이지 — <strong>이번 작업에 포함할 것인지, 다음으로 미룰 것인지</strong></li>
+    </ul>
+
+    <div class="callout" style="margin-top:28px;">
+      <div class="callout-title">이앤미디어에 함께 전달할 것</div>
+      <div class="callout-body">
+        ① 이 문서 (작업 지시서)<br>
+        ② 기존 랜딩페이지 URL + 대구 시안 3개 파일<br>
+        ③ 컬러·폰트 기준값 (그린 #03C75A · 포레스트 #0a1a0e · 아이보리 #faf7f0)<br>
+        ④ 전화번호 통일 기준: <strong>1668-2528</strong> (전체 페이지 동일)<br>
+        ⑤ 참고 레퍼런스: 법무법인 든든, 스타 법무법인, 퍼블리 (구조 참고용)
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <div class="df-left">리얼로펌 · 디지털 통합 구조 작업 지시서 v1.0 · 2026. 04. 25</div>
+  <div class="df-right">이앤미디어 전달용 · 내부 확인 후 발송</div>
+</div>
+
+<script>
+// Active tab highlight on scroll
+const sections = document.querySelectorAll('.section');
+const tabs = document.querySelectorAll('.nav-tab');
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      tabs.forEach(t => t.classList.remove('active'));
+      const t = document.querySelector(`.nav-tab[href="#${e.target.id}"]`);
+      if (t) t.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+
+sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
